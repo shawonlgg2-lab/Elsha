@@ -220,6 +220,7 @@ dialog{border-radius:14px}
 .hero,.collection-sec,#custom,#story{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/css/elsha-premium.css">
+<link rel="stylesheet" href="assets/css/elsha-motion.css">
 </head>
 <body>
 <div class="top">বাংলাদেশজুড়ে ডেলিভারি <span aria-hidden="true">✦</span> প্রতিটি পণ্য যত্নে হাতে তৈরি</div>
@@ -227,7 +228,7 @@ dialog{border-radius:14px}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="ELSHA Home"><img class="brand-mark" src="assets/images/elsha-mark.png" alt="ELSHA crochet logo"><span>ELSHA</span></a>
     <nav aria-label="প্রধান নেভিগেশন">
-      <a href="index.html">হোম</a><a href="shop.html">শপ কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="about.html">আমাদের গল্প</a>
+      <a href="index.html">হোম</a><a href="shop.html">শপ কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a>
     </nav>
     <div class="header-actions">
       <button class="header-icon-btn" type="button" id="openWishlist" aria-label="পছন্দের তালিকা খুলুন">♡ পছন্দ <span class="count" id="wishlistCount">০</span></button>
@@ -237,7 +238,7 @@ dialog{border-radius:14px}
     </div>
   </div>
   <div class="mobile-nav wrap">
-    <a href="shop.html">কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="about.html">আমাদের গল্প</a><a href="contact.html">যোগাযোগ</a><a href="faq.html">FAQ</a>
+    <a href="shop.html">কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a><a href="contact.html">যোগাযোগ</a><a href="faq.html">FAQ</a>
   </div>
 </header>
 <main id="top">
@@ -387,5 +388,6 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-contact]')
 updateShopCounts();
 loadProducts();
 </script>
+<script src="assets/js/elsha-motion.js" defer></script>
 </body>
 </html>

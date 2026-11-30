@@ -39,7 +39,7 @@ dialog{border:0;border-radius:15px;padding:20px;width:min(620px,94vw);max-height
 <aside class="side"><div class="brand">ELSHA<small>Professional Admin Dashboard</small></div>
 <nav class="nav" id="nav">
 <button data-view="overview" class="on">ওভারভিউ</button><button data-view="products">পণ্য ও স্টক</button><button data-view="customers">কাস্টমার</button><button data-view="orders">অর্ডার</button><button data-view="reports">বিক্রির রিপোর্ট</button><button data-view="staff">স্টাফ ও অ্যাক্সেস</button><button data-view="activity">Activity Log</button><button data-view="settings">সেটিংস</button>
-<button data-view="shipments">ডেলিভারি ও শিপমেন্ট</button><button data-view="payments">পেমেন্ট ও ট্রানজ্যাকশন</button><button data-view="expenses">খরচ ও হিসাব</button><button data-view="coupons">কুপন ও অফার</button><button data-view="returns">রিটার্ন ও রিফান্ড</button><button data-view="content">ওয়েবসাইট ম্যানেজমেন্ট</button>
+<button data-view="training">🎓 প্রশিক্ষণ কোর্স</button><button data-view="shipments">ডেলিভারি ও শিপমেন্ট</button><button data-view="payments">পেমেন্ট ও ট্রানজ্যাকশন</button><button data-view="expenses">খরচ ও হিসাব</button><button data-view="coupons">কুপন ও অফার</button><button data-view="returns">রিটার্ন ও রিফান্ড</button><button data-view="content">ওয়েবসাইট ম্যানেজমেন্ট</button>
 </nav><div class="foot"><a href="index.html" target="_blank" rel="noopener">ওয়েবসাইট দেখুন</a><button class="btn light sm" id="logoutBtn">লগআউট</button></div></aside>
 <main>
 <section id="v-overview"><h1>ওভারভিউ</h1><div class="muted">আপনার দোকানের বর্তমান অবস্থা</div><div class="stats" id="stats"></div><div class="card"><h2>সেকশন অনুযায়ী পণ্য</h2><div class="secs" id="secList"></div></div><div class="row"><div class="card"><h2>স্টক কম বা শেষ</h2><div id="lowList"></div></div><div class="card"><h2>সাম্প্রতিক অর্ডার</h2><div id="recentOrders"></div></div></div></section>
@@ -56,6 +56,10 @@ dialog{border:0;border-radius:15px;padding:20px;width:min(620px,94vw);max-height
 <section id="v-coupons" class="hidden"><div class="bar" style="justify-content:space-between"><div><h1>কুপন ও অফার</h1><div class="muted">ডিসকাউন্ট কোড তৈরি ও নিয়ন্ত্রণ</div></div><button class="btn alt" onclick="addRecord('coupons')">+ কুপন তৈরি</button></div><div id="couponsList"></div></section>
 <section id="v-returns" class="hidden"><div class="bar" style="justify-content:space-between"><div><h1>রিটার্ন ও রিফান্ড</h1><div class="muted">রিটার্নের অনুরোধ ও ফেরত টাকার হিসাব</div></div><button class="btn alt" onclick="addRecord('returns')">+ রিটার্ন যোগ</button></div><div id="returnsList"></div></section>
 <section id="v-content" class="hidden"><div class="bar" style="justify-content:space-between"><div><h1>ওয়েবসাইট ম্যানেজমেন্ট</h1><div class="muted">ব্যানার, প্রচারণা ও কনটেন্টের রেকর্ড</div></div><button class="btn alt" onclick="addRecord('content')">+ কনটেন্ট যোগ</button></div><div class="help">এই টেবিলে কনটেন্ট সেভ হবে। Storefront-এর index.html-এ আলাদা সংযোগ না করা পর্যন্ত এগুলো ওয়েবসাইটে স্বয়ংক্রিয়ভাবে দেখা যাবে না।</div><div id="contentList"></div></section>
+<section id="v-training" class="hidden"><div class="bar" style="justify-content:space-between"><div><h1>প্রশিক্ষণ কোর্স</h1><div class="muted">কোর্সের ফি, সময়সূচি ও ক্লাসের বিবরণ এখান থেকে বদলান — সাইটে সাথে সাথে দেখা যাবে</div></div><button class="btn alt" id="addCourse">+ নতুন কোর্স</button></div>
+<div id="trCourses"></div>
+<div class="card" style="margin-top:16px"><h2>প্রশিক্ষণ সেটিংস</h2><label for="tr_commission">কমিশন (% পর্যন্ত)</label><input id="tr_commission" type="number" min="0" max="100"><label for="tr_pay">পেমেন্ট নম্বর (bKash/Nagad/Rocket)</label><input id="tr_pay"><label for="tr_intro">প্রশিক্ষণ পেজের পরিচিতি লেখা</label><textarea id="tr_intro"></textarea><button class="btn alt" id="saveTrSettings" style="margin-top:12px">সেটিংস সেভ করুন</button></div>
+<h2 style="margin-top:22px">ভর্তির আবেদন</h2><div id="trEnroll"></div><h2 style="margin-top:22px">“আমাদের সাথে কাজ করুন” আবেদন</h2><div id="trWorkers"></div></section>
 </main></div>
 
 <dialog id="dlg"><form id="productForm"><h2 id="formTitle">নতুন পণ্য</h2><input id="productId" type="hidden">
@@ -70,6 +74,17 @@ dialog{border:0;border-radius:15px;padding:20px;width:min(620px,94vw);max-height
 <div class="checkline"><input type="checkbox" id="is_active" checked><label for="is_active" style="margin:0">পণ্য সক্রিয় রাখুন</label></div><p class="muted" id="formStatus"></p><button class="btn alt" id="saveBtn" type="submit">পণ্য সেভ করুন</button> <button class="btn light" id="cancelBtn" type="button">বাতিল</button></form></dialog>
 <dialog id="customerDlg"><form id="customerForm"><h2 id="customerFormTitle">নতুন কাস্টমার</h2><input id="customerId" type="hidden"><label>পূর্ণ নাম *</label><input id="customerName" required><label>ফোন নম্বর *</label><input id="customerPhone" required inputmode="tel"><label>ঠিকানা</label><textarea id="customerAddress"></textarea><label>নোট</label><textarea id="customerNotes"></textarea><p id="customerStatus" class="muted"></p><button class="btn alt" type="submit" id="saveCustomer">সেভ করুন</button> <button class="btn light" type="button" id="cancelCustomer">বাতিল</button></form></dialog>
 <dialog id="orderDlg"><form id="orderForm"><h2>অর্ডার আপডেট</h2><input id="editOrderId" type="hidden"><label>অর্ডার স্ট্যাটাস</label><select id="editOrderStatus"><option>pending</option><option>confirmed</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select><label>পেমেন্ট স্ট্যাটাস</label><select id="editPaymentStatus"><option>unpaid</option><option>partial</option><option>paid</option><option>refunded</option></select><label>জমা টাকা (৳)</label><input id="editAmountPaid" type="number" min="0" step=".01"><label>ডেলিভারি নোট</label><textarea id="editDeliveryNote"></textarea><p id="orderEditStatus" class="muted"></p><button class="btn alt" type="submit">আপডেট সেভ করুন</button> <button class="btn light" type="button" id="cancelOrderEdit">বাতিল</button></form></dialog>
+<dialog id="courseDlg"><form id="courseForm"><h2 id="cTitleH">নতুন কোর্স</h2><input id="cId" type="hidden">
+<label for="cTitle">কোর্সের নাম *</label><input id="cTitle" required maxlength="160"><label for="cDesc">বিবরণ</label><textarea id="cDesc"></textarea><label for="cFeat">কী কী শিখবেন (প্রতি লাইনে একটি)</label><textarea id="cFeat"></textarea>
+<div class="checkline"><input type="checkbox" id="cFree"><label for="cFree" style="margin:0">এটি ফ্রি ক্লাস</label></div>
+<div class="row"><div><label for="cPrice">কোর্স ফি (৳)</label><input id="cPrice" type="number" min="0" step="1" value="0"></div><div><label for="cSeats">আসন সংখ্যা</label><input id="cSeats" type="number" min="1"></div></div>
+<div class="row"><div><label for="cDur">সময়কাল</label><input id="cDur" placeholder="যেমন: ৪ সপ্তাহ"></div><div><label for="cSched">ক্লাসের সময়</label><input id="cSched" placeholder="যেমন: শনি-সোম-বুধ, রাত ৮টা"></div></div>
+<label for="cPlat">ক্লাসের মাধ্যম</label><select id="cPlat"><option>Zoom</option><option>Google Meet</option></select>
+<label for="cLink">ফ্রি ক্লাসের লিংক</label><input id="cLink" type="url" placeholder="https://..."><p class="muted" style="font-size:13px">শুধু ফ্রি ক্লাসের জন্য। পেইড কোর্সের লিংক এখানে দেবেন না — পেমেন্ট যাচাইয়ের পর WhatsApp-এ পাঠান, নইলে সবাই দেখতে পাবে।</p>
+<label for="cFile">কোর্সের ছবি</label><input id="cFile" type="file" accept="image/*"><input id="cImg" type="hidden">
+<label for="cOrder">সাজানোর ক্রম (ছোট সংখ্যা আগে)</label><input id="cOrder" type="number" value="0">
+<div class="checkline"><input type="checkbox" id="cActive" checked><label for="cActive" style="margin:0">সাইটে দেখান</label></div><p class="muted" id="cStatus"></p>
+<button class="btn alt" id="cSave" type="submit">সেভ করুন</button> <button class="btn light" id="cCancel" type="button">বাতিল</button></form></dialog>
 
 <script>
 "use strict";
@@ -158,4 +173,5 @@ async function deleteRecord(key,record){if(!confirm("এই রেকর্ড�
 function renderExpensesSummary(){const list=moduleData.expenses||[],sum=list.reduce((a,x)=>a+Number(x.amount||0),0),sales=orders.filter(o=>o.status==="delivered").reduce((a,o)=>a+Number(o.total_amount||0),0),root=$("expenseSummary");root.replaceChildren();[["মোট খরচ",money(sum)],["ডেলিভারি সম্পন্ন বিক্রি",money(sales)],["আনুমানিক ব্যালেন্স",money(sales-sum)]].forEach(([l,n])=>{const d=el("div","stat");d.append(el("b","",n),el("span","muted",l));root.append(d)})}
 const oldRenderModule=renderModule;renderModule=function(key){oldRenderModule(key);if(key==="expenses")renderExpensesSummary()};
 </script>
+<script src="assets/js/elsha-training-admin.js"></script>
 </body></html>

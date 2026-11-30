@@ -275,6 +275,7 @@ dialog{border-radius:14px}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ELSHA","alternateName":"ELSHA Handmade Crochet","url":"https://shawonlgg2-lab.github.io/Elsha/","description":"ELSHA — premium handmade crochet clothing and accessories, made with care and customizable to your preference.","inLanguage":["bn","en"]}
 </script>
+<link rel="stylesheet" href="assets/css/elsha-motion.css">
 </head>
 <body>
 <div class="top">বাংলাদেশজুড়ে ডেলিভারি <span aria-hidden="true">✦</span> প্রতিটি পণ্য যত্নে হাতে তৈরি</div>
@@ -282,7 +283,7 @@ dialog{border-radius:14px}
   <div class="wrap nav">
     <a class="logo" href="index.html" aria-label="ELSHA Home"><img class="brand-mark" src="assets/images/elsha-mark.png" alt="ELSHA crochet logo"><span>ELSHA</span></a>
     <nav aria-label="প্রধান নেভিগেশন">
-      <a href="index.html">হোম</a><a href="shop.html">শপ কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="about.html">আমাদের গল্প</a>
+      <a href="index.html">হোম</a><a href="shop.html">শপ কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a>
     </nav>
     <div class="header-actions">
       <button class="header-icon-btn" type="button" id="openWishlist" aria-label="পছন্দের তালিকা খুলুন">♡ পছন্দ <span class="count" id="wishlistCount">০</span></button>
@@ -295,13 +296,21 @@ dialog{border-radius:14px}
     <a href="index.html">⌂ হোম</a>
     <a href="shop.html">কালেকশন</a>
     <a href="contact.html#custom">কাস্টম অর্ডার</a>
-    <a href="about.html">আমাদের গল্প</a>
+    <a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a>
     <a href="contact.html">যোগাযোগ</a>
     <a href="faq.html">FAQ</a>
   </div>
 </header>
 <main id="top">
 <section class="wrap hero"><div><h1>Handmade with love, made for you.</h1><p>হাতে বোনা ক্রোশে পোশাক—আপনার পছন্দের রং, ডিজাইন ও মাপ অনুযায়ী যত্ন নিয়ে তৈরি।</p><div class="cta"><a class="btn" href="#collection">কালেকশন দেখুন</a><a class="btn line" href="#" data-contact>অর্ডার করতে যোগাযোগ করুন</a></div></div><figure><img src="assets/images/hero-kids.jpg" alt="ELSHA হাতে তৈরি ক্রোশে পোশাকে দুই শিশু"><figcaption>Little Fashion, Endless Love</figcaption></figure></section>
+<section class="sec home-sections" id="sections"><div class="wrap"><h2>আমাদের সেকশন</h2><p class="lead">যেকোনো সেকশনে ক্লিক করুন — আলাদা পেজে সব পাবেন।</p>
+<div class="sec-grid">
+<a class="pop-card" data-pop href="shop.html?cat=kids" style="background-image:url(assets/images/blue-teddy-hoodie.jpg)"><b>বাচ্চাদের সোয়েটার</b><small>হাতে বোনা কার্ডিগান ও হুডি</small></a>
+<a class="pop-card" data-pop href="shop.html?cat=dress" style="background-image:url(assets/images/floral-cardigan.jpg)"><b>মেয়েদের ড্রেস</b><small>ক্রোশে ড্রেস ও পোশাক</small></a>
+<a class="pop-card" data-pop href="shop.html?cat=acc" style="background-image:url(assets/images/granny-square-set.jpg)"><b>অ্যাক্সেসরিজ</b><small>ক্লিপ, ব্যাগ, জুতা ও ক্যাপ</small></a>
+<a class="pop-card wide training" data-pop href="training.html"><span class="pop-badge">নতুন</span><b>🎓 প্রশিক্ষণ</b><small>অনলাইন লাইভ ক্রোশে ক্লাস শিখুন, ফ্রি ও পেইড কোর্স — তারপর আমাদের সাথে কাজ করে আয় করুন।</small></a>
+<a class="pop-card wide custom" data-pop href="contact.html#custom"><b>✂️ কাস্টম অর্ডার</b><small>আপনার পছন্দের রং, ডিজাইন ও মাপে বানিয়ে দিই।</small></a>
+</div></div></section>
 <section class="sec manual-products-sec" id="new-arrivals" hidden>
   <div class="wrap">
     <div class="section-heading"><div><span class="eyebrow">JUST ARRIVED</span><h2>New Arrivals</h2><p class="sub">নতুন যুক্ত হওয়া নির্বাচিত ELSHA পণ্য।</p></div></div>
@@ -499,5 +508,6 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-contact]')
 updateShopCounts();
 loadProducts();
 </script>
+<script src="assets/js/elsha-motion.js" defer></script>
 </body>
 </html>
