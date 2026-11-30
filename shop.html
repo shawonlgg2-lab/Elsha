@@ -351,17 +351,11 @@ dialog::backdrop{backdrop-filter:blur(3px)}
     </div>
     <div class="category-pills" role="group" aria-label="ক্যাটাগরি ফিল্টার">
       <button type="button" class="category-pill active" data-category="all" aria-pressed="true">সব পণ্য</button>
-      <button type="button" class="category-pill" data-category="kids" aria-pressed="false">বাচ্চাদের সোয়েটার</button>
+      <button type="button" class="category-pill" data-category="kids" aria-pressed="false">বাচ্চাদের পোশাক</button>
       <button type="button" class="category-pill" data-category="dress" aria-pressed="false">মেয়েদের ড্রেস</button>
       <button type="button" class="category-pill" data-category="acc" aria-pressed="false">অ্যাক্সেসরিজ</button>
     </div>
-    <div class="subcategory-pills" id="accessorySubcategoryPills" role="group" aria-label="অ্যাক্সেসরিজের সাব-ক্যাটাগরি">
-      <button type="button" class="subcategory-pill active" data-subcategory="all" aria-pressed="true">সব অ্যাক্সেসরিজ</button>
-      <button type="button" class="subcategory-pill" data-subcategory="মাথার ক্লিপ" aria-pressed="false">মাথার ক্লিপ</button>
-      <button type="button" class="subcategory-pill" data-subcategory="বাচ্চাদের জুতা" aria-pressed="false">বাচ্চাদের জুতা</button>
-      <button type="button" class="subcategory-pill" data-subcategory="হ্যান্ডব্যাগ" aria-pressed="false">হ্যান্ডব্যাগ</button>
-      <button type="button" class="subcategory-pill" data-subcategory="অন্যান্য" aria-pressed="false">অন্যান্য</button>
-    </div>
+    <div class="subcategory-pills" id="accessorySubcategoryPills" role="group" aria-label="অ্যাক্সেসরিজের সাব-ক্যাটাগরি"></div>
     <div id="collectionSections"><p class="loading">কালেকশন লোড হচ্ছে...</p></div>
   </div>
 </section>
@@ -452,7 +446,17 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 const SUPABASE_URL='https://ncvfevqhzsupzkbjyqld.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zl9gUQxyZP4UVLNzu73_tw_ilyvI2tE';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const SECTIONS=[{key:'kids',title:'বাচ্চাদের সোয়েটার'},{key:'dress',title:'মেয়েদের ড্রেস'},{key:'acc',title:'অ্যাক্সেসরিজ'}];
+const SECTIONS=[{key:'kids',title:'বাচ্চাদের পোশাক'},{key:'dress',title:'মেয়েদের ড্রেস'},{key:'acc',title:'অ্যাক্সেসরিজ'}];
+const SECTION_NAMES={kids:'বাচ্চাদের পোশাক',dress:'মেয়েদের ড্রেস',acc:'অ্যাক্সেসরিজ'};
+const SUBS={kids:['সোয়েটার ও কার্ডিগান','টুপি','জুতা','মাফলার','অন্যান্য'],dress:['ড্রেস','কাস্টমাইজ কার্ডিগান','অন্যান্য'],acc:['হ্যান্ডমেড ব্যাগ','মাফলার','মাথার ক্লিপ','ঘর সাজানো (ডেকোর)','অন্যান্য']};
+function groupOf(category,name=''){const c=String(category||''),l=c.toLowerCase(),n=String(name||'').toLowerCase();
+if(/^\s*অ্যাক্সেসরি/.test(c))return/জুতা/.test(c)?'kids':'acc';if(/^\s*বাচ্চাদের/.test(c))return'kids';if(/^\s*মেয়েদের/.test(c))return'dress';
+const v=l+' '+n;if(/ড্রেস|ফ্রক|dress|frock/.test(v))return'dress';if(/ব্যাগ|ক্লিপ|ডেকোর|সাজানো|bag|clip|decor|accessor/.test(v))return'acc';return'kids'}
+function subOf(section,category,name=''){const subs=SUBS[section]||[],c=String(category||''),part=c.includes(' - ')?c.split(' - ').slice(1).join(' - ').trim():'';
+if(part){if(subs.includes(part))return part;const m={'হ্যান্ডব্যাগ':'হ্যান্ডমেড ব্যাগ','বাচ্চাদের জুতা':'জুতা'}[part];if(m&&subs.includes(m))return m}
+const v=(c+' '+name).toLowerCase(),R={kids:[['সোয়েটার ও কার্ডিগান',/সোয়েটার|কার্ডিগান|হুডি|sweater|cardigan|hoodie/],['টুপি',/টুপি|\bcap\b|beanie|\bhat\b/],['জুতা',/জুতা|shoe|sandal|booties/],['মাফলার',/মাফলার|muffler|scarf|স্কার্ফ/]],dress:[['কাস্টমাইজ কার্ডিগান',/কার্ডিগান|cardigan/],['ড্রেস',/ড্রেস|ফ্রক|dress|frock|suit|kurta|সুট|কুর্তি/]],acc:[['হ্যান্ডমেড ব্যাগ',/ব্যাগ|bag|purse/],['মাফলার',/মাফলার|muffler|scarf|স্কার্ফ/],['মাথার ক্লিপ',/ক্লিপ|clip/],['ঘর সাজানো (ডেকোর)',/ডেকোর|decor|সাজানো|wall|হ্যাঙ্গিং/]]}[section]||[];
+for(const [t,re] of R)if(re.test(v))return t;return section==='dress'?'ড্রেস':'অন্যান্য'}
+
 const fallbackProducts=[
 {name:'Floral Crochet Cardigan',image_url:'assets/images/floral-cardigan.jpg',subtitle:'Ivory · Handmade flowers',description:'আইভরি রঙের নরম ক্রোশে কার্ডিগান, গায়ে হাতে বোনা নীল ও সাদা ফুলের নকশা।',features:['হাতে বোনা ফুলের ডিটেইল','নরম ও আরামদায়ক সুতা','রং ও সাইজ কাস্টমাইজ করা যায়'],category:'বাচ্চাদের সোয়েটার'},
 {name:'Colour Block Crochet Cardigan',image_url:'assets/images/blue-crochet-cardigan.png',subtitle:'Blue · White · Mustard',description:'নীল, সাদা ও সরিষা রঙের মিশ্রণে তৈরি রঙিন ব্লক ডিজাইনের ক্রোশে কার্ডিগান।',features:['তিন রঙের ব্লক ডিজাইন','প্রতিদিনের ব্যবহারের জন্য আরামদায়ক','পছন্দমতো রং ও মাপে বানানো হয়'],category:'বাচ্চাদের সোয়েটার'},
@@ -469,14 +473,12 @@ function sortedProducts(items){const list=[...items];if(sortMode==='price-low')l
 function updateCollectionCount(count){const el=document.getElementById('collectionCount');if(el)el.textContent=new Intl.NumberFormat('bn-BD').format(count)+'টি পণ্য';}
 function asciiDigits(v){return String(v??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))}
 function formatBDT(v){const n=Number(asciiDigits(v).replace(/[^0-9.]/g,''));return Number.isFinite(n)&&n>0?'৳ '+new Intl.NumberFormat('bn-BD',{maximumFractionDigits:2}).format(n):''}
-function groupOf(category,name=''){const c=String(category||'').toLowerCase(),n=String(name||'').toLowerCase();if(/অ্যাক্সেসরিজ|অ্যাক্সেসরি|accessor|ক্লিপ|জুতা|ব্যাগ|clip|shoe|bag|টুপি|স্কার্ফ|cap|scarf|beanie/.test(c))return'acc';if(/ড্রেস|ফ্রক|dress|frock/.test(c))return'dress';if(/সোয়েটার|সোয়েটার|কার্ডিগান|হুডি|বাচ্চা|sweater|cardigan|hoodie|kids|set|সেট/.test(c))return'kids';if(/dress|frock/.test(n))return'dress';if(/clip|shoe|bag|accessor|টুপি|ক্লিপ|জুতা|ব্যাগ/.test(n))return'acc';return'kids'}
-function accessoryType(category,name=''){const v=(String(category||'')+' '+String(name||'')).toLowerCase();if(/মাথার ক্লিপ|ক্লিপ|hair.?clip|hair.?clasp|clip/.test(v))return'মাথার ক্লিপ';if(/বাচ্চাদের জুতা|জুতা|shoe|sandal/.test(v))return'বাচ্চাদের জুতা';if(/হ্যান্ডব্যাগ|হ্যান্ড ব্যাগ|ব্যাগ|hand.?bag|purse/.test(v))return'হ্যান্ডব্যাগ';return'অন্যান্য'}
-function normalizeProduct(r){return{id:r.id,n:r.name||'নাম নেই',i:r.image_url||'',t:r.subtitle||'',d:r.description||'',f:Array.isArray(r.features)?r.features:typeof r.features==='string'?r.features.split(/\r?\n/).filter(Boolean):[],price:r.price??'',stock:Number(r.stock_qty??0),category:r.category||'',section:groupOf(r.category,r.name),subCategory:groupOf(r.category,r.name)==='acc'?accessoryType(r.category,r.name):'',isNewArrival:r.is_new_arrival===true,newArrivalOrder:Number(r.new_arrival_order??0),isUpcoming:r.is_upcoming===true,upcomingOrder:Number(r.upcoming_order??0),visible:r.is_visible!==false&&r.is_active!==false}}
+function normalizeProduct(r){return{id:r.id,n:r.name||'নাম নেই',i:r.image_url||'',t:r.subtitle||'',d:r.description||'',f:Array.isArray(r.features)?r.features:typeof r.features==='string'?r.features.split(/\r?\n/).filter(Boolean):[],price:r.price??'',stock:Number(r.stock_qty??0),category:r.category||'',section:groupOf(r.category,r.name),subCategory:subOf(groupOf(r.category,r.name),r.category,r.name),isNewArrival:r.is_new_arrival===true,newArrivalOrder:Number(r.new_arrival_order??0),isUpcoming:r.is_upcoming===true,upcomingOrder:Number(r.upcoming_order??0),visible:r.is_visible!==false&&r.is_active!==false}}
 function makeImage(src,name){if(src){const img=document.createElement('img');img.src=src;img.alt=name;img.loading='lazy';img.onerror=()=>{const f=document.createElement('div');f.className='fallback';f.textContent='ELSHA';img.replaceWith(f)};return img}const f=document.createElement('div');f.className='fallback';f.textContent='ELSHA';return f}
 function renderFeaturedCollection(sectionId,gridId,flag,orderField){
  const section=document.getElementById(sectionId),grid=document.getElementById(gridId);
  if(!section||!grid)return;
- const items=products.filter(p=>p.visible&&p[flag]).sort((a,b)=>(Number(a[orderField])||0)-(Number(b[orderField])||0));
+ const items=products.filter(p=>p.visible&&p[flag]&&(activeCategory==='all'||p.section===activeCategory)&&(activeSubcategory==='all'||p.subCategory===activeSubcategory)).sort((a,b)=>(Number(a[orderField])||0)-(Number(b[orderField])||0));
  grid.replaceChildren();
  section.hidden=items.length===0;
  items.forEach(p=>{
@@ -495,7 +497,7 @@ function renderFeaturedCollections(){
  renderFeaturedCollection('shopNewArrivals','shopNewArrivalsGrid','isNewArrival','newArrivalOrder');
  renderFeaturedCollection('shopUpcomingProducts','shopUpcomingProductsGrid','isUpcoming','upcomingOrder');
 }
-function renderProducts(){root.replaceChildren();const visible=products.filter(p=>p.visible&&productMatches(p));updateCollectionCount(visible.length);SECTIONS.forEach(section=>{if(activeCategory!=='all'&&activeCategory!==section.key)return;const items=sortedProducts(visible.filter(p=>p.section===section.key));if(!items.length)return;const sectionEl=document.createElement('section');sectionEl.className='category-section';const heading=document.createElement('div');heading.className='category-heading';const title=document.createElement('h3');title.textContent=section.title;const line=document.createElement('span');heading.append(title,line);sectionEl.append(heading);const groups=section.key==='acc'?[{title:'মাথার ক্লিপ',items:items.filter(p=>p.subCategory==='মাথার ক্লিপ')},{title:'বাচ্চাদের জুতা',items:items.filter(p=>p.subCategory==='বাচ্চাদের জুতা')},{title:'হ্যান্ডব্যাগ',items:items.filter(p=>p.subCategory==='হ্যান্ডব্যাগ')},{title:'অন্যান্য',items:items.filter(p=>p.subCategory==='অন্যান্য')}]:[{title:'',items}];groups.forEach(group=>{if(!group.items.length)return;const sub=document.createElement('div');sub.className=section.key==='acc'?'subcategory-section':'';if(group.title){const sh=document.createElement('h4');sh.className='subcategory-heading';sh.textContent=group.title;sub.append(sh)}const grid=document.createElement('div');grid.className='grid';group.items.forEach(p=>{const b=document.createElement('button');b.className='card';b.type='button';b.append(makeImage(p.i,p.n));const body=document.createElement('div');body.className='b';const h=document.createElement('h3');h.textContent=p.n;body.append(h);const tag=document.createElement('div');tag.className='tag';tag.textContent=p.t;body.append(tag);const price=formatBDT(p.price);if(price){const priceEl=document.createElement('div');priceEl.className='product-price';priceEl.textContent=price;body.append(priceEl)}const stock=document.createElement('div');stock.className='tag';stock.textContent=p.stock>0?'স্টকে আছে: '+new Intl.NumberFormat('bn-BD').format(p.stock):'অর্ডার অনুযায়ী তৈরি করা যাবে';body.append(stock);const more=document.createElement('span');more.className='more';more.textContent='বিস্তারিত দেখুন';body.append(more);b.append(body);b.addEventListener('click',()=>show(p));grid.append(b)});sub.append(grid);sectionEl.append(sub)});root.append(sectionEl)});if(!visible.length){const msg=document.createElement('p');msg.className='empty-category';msg.textContent=searchTerm?'আপনার খোঁজের সঙ্গে মেলে এমন কোনো পণ্য পাওয়া যায়নি।':'এই মুহূর্তে কোনো পণ্য দেখানোর জন্য নেই।';root.append(msg)}}
+function renderProducts(){renderFeaturedCollections();root.replaceChildren();const visible=products.filter(p=>p.visible&&productMatches(p));updateCollectionCount(visible.length);SECTIONS.forEach(section=>{if(activeCategory!=='all'&&activeCategory!==section.key)return;const items=sortedProducts(visible.filter(p=>p.section===section.key));if(!items.length)return;const sectionEl=document.createElement('section');sectionEl.className='category-section';const heading=document.createElement('div');heading.className='category-heading';const title=document.createElement('h3');title.textContent=section.title;const line=document.createElement('span');heading.append(title,line);sectionEl.append(heading);const groups=(SUBS[section.key]||[]).map(t=>({title:t,items:items.filter(p=>p.subCategory===t)}));groups.forEach(group=>{if(!group.items.length)return;const sub=document.createElement('div');sub.className='subcategory-section';if(group.title){const sh=document.createElement('h4');sh.className='subcategory-heading';sh.textContent=group.title;sub.append(sh)}const grid=document.createElement('div');grid.className='grid';group.items.forEach(p=>{const b=document.createElement('button');b.className='card';b.type='button';b.append(makeImage(p.i,p.n));const body=document.createElement('div');body.className='b';const h=document.createElement('h3');h.textContent=p.n;body.append(h);const tag=document.createElement('div');tag.className='tag';tag.textContent=p.t;body.append(tag);const price=formatBDT(p.price);if(price){const priceEl=document.createElement('div');priceEl.className='product-price';priceEl.textContent=price;body.append(priceEl)}const stock=document.createElement('div');stock.className='tag';stock.textContent=p.stock>0?'স্টকে আছে: '+new Intl.NumberFormat('bn-BD').format(p.stock):'অর্ডার অনুযায়ী তৈরি করা যাবে';body.append(stock);const more=document.createElement('span');more.className='more';more.textContent='বিস্তারিত দেখুন';body.append(more);b.append(body);b.addEventListener('click',()=>show(p));grid.append(b)});sub.append(grid);sectionEl.append(sub)});root.append(sectionEl)});if(!visible.length){const msg=document.createElement('p');msg.className='empty-category';msg.textContent=searchTerm?'আপনার খোঁজের সঙ্গে মেলে এমন কোনো পণ্য পাওয়া যায়নি।':'এই মুহূর্তে কোনো পণ্য দেখানোর জন্য নেই।';root.append(msg)}}
 let selectedProduct=null;
 let checkoutMode='single';
 let cartItems=readStore('elsha_cart_v1',[]);
@@ -535,19 +537,13 @@ async function loadProducts(){try{const {data,error}=await supabaseClient.from('
 document.getElementById('productSearch').addEventListener('input',e=>{searchTerm=e.target.value;renderProducts()});
 document.getElementById('productSort').addEventListener('change',e=>{sortMode=e.target.value;renderProducts()});
 function updateAccessoryFilters(){
-  const panel=document.getElementById('accessorySubcategoryPills');
-  if(panel)panel.classList.toggle('visible',activeCategory==='acc');
+  const panel=document.getElementById('accessorySubcategoryPills');if(!panel)return;
+  panel.replaceChildren();const subs=SUBS[activeCategory];panel.classList.toggle('visible',!!subs);if(!subs)return;
+  [['all','সব']].concat(subs.map(t=>[t,t])).forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.className='subcategory-pill'+(activeSubcategory===v?' active':'');b.dataset.subcategory=v;b.setAttribute('aria-pressed',String(activeSubcategory===v));b.textContent=t;b.onclick=()=>{activeSubcategory=v;updateAccessoryFilters();renderProducts()};panel.append(b)});
 }
 document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{
   activeCategory=button.dataset.category;activeSubcategory='all';
   document.querySelectorAll('[data-category]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
-  document.querySelectorAll('[data-subcategory]').forEach(item=>{const active=item.dataset.subcategory==='all';item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
-  updateAccessoryFilters();renderProducts();
-}));
-document.querySelectorAll('[data-subcategory]').forEach(button=>button.addEventListener('click',()=>{
-  activeCategory='acc';activeSubcategory=button.dataset.subcategory;
-  document.querySelectorAll('[data-category]').forEach(item=>{const active=item.dataset.category==='acc';item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
-  document.querySelectorAll('[data-subcategory]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
   updateAccessoryFilters();renderProducts();
 }));
 updateAccessoryFilters();
