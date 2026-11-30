@@ -173,5 +173,59 @@ async function deleteRecord(key,record){if(!confirm("এই রেকর্ড�
 function renderExpensesSummary(){const list=moduleData.expenses||[],sum=list.reduce((a,x)=>a+Number(x.amount||0),0),sales=orders.filter(o=>o.status==="delivered").reduce((a,o)=>a+Number(o.total_amount||0),0),root=$("expenseSummary");root.replaceChildren();[["মোট খরচ",money(sum)],["ডেলিভারি সম্পন্ন বিক্রি",money(sales)],["আনুমানিক ব্যালেন্স",money(sales-sum)]].forEach(([l,n])=>{const d=el("div","stat");d.append(el("b","",n),el("span","muted",l));root.append(d)})}
 const oldRenderModule=renderModule;renderModule=function(key){oldRenderModule(key);if(key==="expenses")renderExpensesSummary()};
 </script>
-<script src="assets/js/elsha-training-admin.js"></script>
+<script>
+/* ELSHA admin: প্রশিক্ষণ কোর্স, আবেদন ও সেটিংস (ব্যবহার করে sb, $, el, toast, errText, uploadPhoto, logAction) */
+(function(){
+  let courses=[],enr=[],wk=[];
+  const TS=['training_commission_percent','training_pay_number','training_intro'];
+  const KEY={commission_percent:'tr_commission',training_pay_number:'tr_pay',training_intro:'tr_intro'};
+  const bd=d=>new Date(d).toLocaleDateString('bn-BD');
+  async function loadTraining(){
+    const a=await sb.from('training_courses').select('*').order('sort_order').order('created_at');
+    const b=await sb.from('training_enrollments').select('*').order('created_at',{ascending:false});
+    const c=await sb.from('training_workers').select('*').order('created_at',{ascending:false});
+    if(a.error)$('trCourses').textContent='লোড হয়নি — SUPABASE_TRAINING.sql চালিয়েছেন তো? '+errText(a.error);
+    courses=a.data||[];enr=b.data||[];wk=c.data||[];
+    const s=await sb.from('site_settings').select('*');(s.data||[]).forEach(r=>{const id=KEY[r.key];if(id&&$(id))$(id).value=r.value||''});
+    renderTraining();
+  }
+  function renderTraining(){
+    const root=$('trCourses');root.replaceChildren();
+    if(!courses.length&&!root.textContent)root.append(el('div','card empty','এখনো কোনো কোর্স নেই।'));
+    courses.forEach(c=>{const r=el('div','item'),i=el('div','info');
+      i.append(el('strong','',c.title),el('small','',(c.is_free?'ফ্রি':money(c.price))+' · '+(c.duration||'')+' · '+(c.schedule||'')+' · '+(c.platform||'')));
+      r.append(i,el('span','tag '+(c.is_active?'good':'off'),c.is_active?'চালু':'বন্ধ'));
+      const ac=el('div','acts'),e=el('button','btn light sm','এডিট'),t=el('button','btn light sm',c.is_active?'বন্ধ করুন':'চালু করুন'),d=el('button','btn danger sm','মুছুন');
+      e.onclick=()=>openCourse(c);
+      t.onclick=async()=>{const {error}=await sb.from('training_courses').update({is_active:!c.is_active}).eq('id',c.id);if(error)return toast(errText(error));loadTraining()};
+      d.onclick=async()=>{if(!confirm('“'+c.title+'” মুছবেন?'))return;const {error}=await sb.from('training_courses').delete().eq('id',c.id);if(error)return toast(errText(error));loadTraining()};
+      ac.append(e,t,d);r.append(ac);root.append(r)});
+    listApps('trEnroll',enr,'training_enrollments',['pending','confirmed','rejected','free'],x=>x.course_title+' · '+(x.payment_method?x.payment_method+' · TrxID: '+(x.transaction_id||'—')+' · '+(x.sender_number||''):'ফ্রি'));
+    listApps('trWorkers',wk,'training_workers',['new','contacted','working','rejected'],x=>(x.experience||'')+(x.message?' · '+x.message:''));
+  }
+  function listApps(rootId,list,table,states,detail){
+    const root=$(rootId);root.replaceChildren();if(!list.length){root.append(el('div','card empty','এখনো কোনো আবেদন নেই।'));return}
+    list.forEach(x=>{const r=el('div','item'),i=el('div','info');
+      i.append(el('strong','',x.full_name+' — '+x.phone),el('small','',(x.district||'')+' · '+detail(x)+' · '+bd(x.created_at)));
+      const s=el('select');states.forEach(v=>s.add(new Option(v,v)));s.value=x.status;s.style.width='auto';
+      s.onchange=async()=>{const {error}=await sb.from(table).update({status:s.value}).eq('id',x.id);toast(error?errText(error):'আপডেট হয়েছে')};
+      const w=el('a','btn light sm','WhatsApp');w.target='_blank';w.rel='noopener';w.href='https://wa.me/88'+x.phone.replace(/\D/g,'').replace(/^88/,'');
+      const d=el('button','btn danger sm','মুছুন');d.onclick=async()=>{if(!confirm('মুছবেন?'))return;const {error}=await sb.from(table).delete().eq('id',x.id);if(error)return toast(errText(error));loadTraining()};
+      const a=el('div','acts');a.append(w,d);r.append(i,s,a);root.append(r)});
+  }
+  function openCourse(c){const f=$('courseForm');f.reset();$('cStatus').textContent='';$('cId').value=c?.id||'';$('cTitleH').textContent=c?'কোর্স এডিট':'নতুন কোর্স';
+    if(c){$('cTitle').value=c.title;$('cDesc').value=c.description||'';$('cFeat').value=(c.features||[]).join('\n');$('cFree').checked=c.is_free;$('cPrice').value=c.price;$('cDur').value=c.duration||'';$('cSched').value=c.schedule||'';$('cPlat').value=c.platform||'Zoom';$('cLink').value=c.join_link||'';$('cSeats').value=c.seats??'';$('cImg').value=c.image_url||'';$('cOrder').value=c.sort_order||0;$('cActive').checked=c.is_active}
+    $('courseDlg').showModal()}
+  $('addCourse').onclick=()=>openCourse(null);$('cCancel').onclick=()=>$('courseDlg').close();
+  $('courseForm').onsubmit=async e=>{e.preventDefault();$('cSave').disabled=true;$('cStatus').textContent='সেভ হচ্ছে...';
+    try{let img=$('cImg').value.trim();const file=$('cFile').files[0];if(file)img=await uploadPhoto(file);
+      const free=$('cFree').checked,p={title:$('cTitle').value.trim(),description:$('cDesc').value.trim(),features:$('cFeat').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),is_free:free,price:free?0:Number($('cPrice').value||0),duration:$('cDur').value.trim(),schedule:$('cSched').value.trim(),platform:$('cPlat').value,join_link:free?$('cLink').value.trim():'',seats:$('cSeats').value?Number($('cSeats').value):null,image_url:img,sort_order:Number($('cOrder').value||0),is_active:$('cActive').checked};
+      if(!p.title)throw Error('কোর্সের নাম লিখুন।');if(!free&&!(p.price>0))throw Error('পেইড কোর্সের ফি লিখুন।');
+      const id=$('cId').value,q=id?sb.from('training_courses').update(p).eq('id',id):sb.from('training_courses').insert(p),{error}=await q;if(error)throw error;
+      $('courseDlg').close();toast('কোর্স সেভ হয়েছে');loadTraining()}catch(x){$('cStatus').textContent=errText(x)}$('cSave').disabled=false};
+  $('saveTrSettings').onclick=async()=>{const rows=Object.entries(KEY).map(([k,id])=>({key:k,value:$(id).value.trim()})),{error}=await sb.from('site_settings').upsert(rows,{onConflict:'key'});toast(error?errText(error):'সেভ হয়েছে')};
+  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.view==='training')b.addEventListener('click',loadTraining)});
+  const t=setInterval(()=>{if(typeof user!=='undefined'&&user){clearInterval(t);loadTraining()}},600);
+})();
+</script>
 </body></html>
