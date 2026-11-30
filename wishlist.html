@@ -254,6 +254,7 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(32,61,50,.16)}
 .card.popping{animation:elshaPress .35s both}
 </style>
+<link rel="stylesheet" href="assets/css/elsha-pay.css">
 </head>
 <body>
 <div class="top">বাংলাদেশজুড়ে ডেলিভারি <span aria-hidden="true">✦</span> প্রতিটি পণ্য যত্নে হাতে তৈরি</div>
@@ -342,10 +343,10 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 <label for="buyerAddress">সম্পূর্ণ ডেলিভারি ঠিকানা *</label><textarea id="buyerAddress" required autocomplete="street-address" placeholder="গ্রাম/এলাকা, থানা, জেলা"></textarea>
 <label>পেমেন্ট পদ্ধতি নির্বাচন করুন *</label>
 <div class="pay-methods">
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="bKash" required><span class="pay-logo pay-bkash">bKash</span><span>bKash</span></label>
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="Nagad"><span class="pay-logo pay-nagad">Nagad</span><span>Nagad</span></label>
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="Rocket"><span class="pay-logo pay-rocket">Rocket</span><span>Rocket</span></label>
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="Cash on Delivery"><span class="pay-logo pay-cod">COD</span><span>Cash on Delivery</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="bKash" required><span class="pay-logo pay-bkash" data-logo="bkash">bKash</span><span>bKash</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="Nagad"><span class="pay-logo pay-nagad" data-logo="nagad">Nagad</span><span>Nagad</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="Rocket"><span class="pay-logo pay-rocket" data-logo="rocket">Rocket</span><span>Rocket</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="Cash on Delivery"><span class="pay-logo pay-cod" data-logo="cod">COD</span><span>Cash on Delivery</span></label>
 </div>
 <div id="walletFields" hidden><div class="pay-instruction" id="walletInstruction">মোবাইল ব্যাংকিং নম্বর ও পেমেন্ট নির্দেশনা WhatsApp-এ নিশ্চিত করা হবে।</div>
 <label for="senderPhone">যে নম্বর থেকে টাকা পাঠাবেন</label><input id="senderPhone" inputmode="tel" placeholder="আপনার বিকাশ/নগদ/রকেট নম্বর">
@@ -443,5 +444,7 @@ const wishPage=document.getElementById('wishlistDlg');if(wishPage)wishPage.showM
   if(c){var b=document.querySelector('.category-pill[data-category="'+c.replace(/[^a-z]/g,'')+'"]');if(b)b.click()}
 })();
 </script>
+<script src="assets/js/elsha-pay.js"></script>
+<script src="assets/js/elsha-i18n.js"></script>
 </body>
 </html>

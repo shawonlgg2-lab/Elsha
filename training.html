@@ -73,7 +73,8 @@ dialog{border:0;border-radius:22px;padding:26px;width:min(480px,calc(100% - 24px
 dialog h3{font:700 22px var(--sans);margin-bottom:4px}.x{position:absolute;top:12px;right:16px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--soft)}
 footer{background:var(--ink);color:#C9D3E3;text-align:center;padding:34px 16px;margin-top:30px}footer a{color:#E8D3A0}
 @media(max-width:820px){.paths,.steps,.work{grid-template-columns:1fr}nav{display:none}.work{padding:20px}}
-</style></head><body>
+</style><link rel="stylesheet" href="assets/css/elsha-pay.css">
+</head><body>
 <header class="main-header"><div class="wrap nav"><a class="logo" href="index.html"><img src="assets/images/elsha-mark.png" alt="ELSHA"><span>ELSHA</span></a>
 <nav><a href="index.html" data-pop>হোম</a><a href="shop.html" data-pop>শপ কালেকশন</a><a href="contact.html#custom" data-pop>কাস্টম অর্ডার</a><a class="on" href="training.html">প্রশিক্ষণ</a><a href="about.html" data-pop>আমাদের গল্প</a></nav>
 <a class="btn" href="index.html" data-pop>← হোম</a></div></header>
@@ -181,4 +182,6 @@ load();
   if(c){var b=document.querySelector('.category-pill[data-category="'+c.replace(/[^a-z]/g,'')+'"]');if(b)b.click()}
 })();
 </script>
+<script src="assets/js/elsha-pay.js"></script>
+<script src="assets/js/elsha-i18n.js"></script>
 </body></html>

@@ -309,6 +309,8 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(32,61,50,.16)}
 .card.popping{animation:elshaPress .35s both}
 </style>
+<link rel="stylesheet" href="assets/css/elsha-pay.css">
+<style>.manual-products-sec .empty-note{grid-column:1/-1;text-align:center;color:var(--soft,#6b7a70);background:#faf7ef;border:1.5px dashed #d9ccaa;border-radius:14px;padding:26px 16px;margin:0}</style>
 </head>
 <body>
 <div class="top">বাংলাদেশজুড়ে ডেলিভারি <span aria-hidden="true">✦</span> প্রতিটি পণ্য যত্নে হাতে তৈরি</div>
@@ -345,18 +347,6 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 <a class="pop-card wide custom" data-pop href="contact.html#custom"><b>✂️ কাস্টম অর্ডার</b><small>আপনার পছন্দের রং, ডিজাইন ও মাপে বানিয়ে দিই।</small></a>
 </div></div></section>
 <div hidden aria-hidden="true" id="legacyHomeCollection">
-<section class="sec manual-products-sec" id="new-arrivals" hidden>
-  <div class="wrap">
-    <div class="section-heading"><div><span class="eyebrow">JUST ARRIVED</span><h2>New Arrivals</h2><p class="sub">নতুন যুক্ত হওয়া নির্বাচিত ELSHA পণ্য।</p></div></div>
-    <div class="grid" id="newArrivalsGrid"></div>
-  </div>
-</section>
-<section class="sec manual-products-sec" id="upcoming-products" hidden>
-  <div class="wrap">
-    <div class="section-heading"><div><span class="eyebrow">COMING SOON</span><h2>Upcoming Products</h2><p class="sub">শীঘ্রই আসছে ELSHA-র নির্বাচিত ডিজাইন।</p></div></div>
-    <div class="grid" id="upcomingProductsGrid"></div>
-  </div>
-</section>
 <section class="sec collection-sec" id="collection">
   <div class="wrap">
     <div class="section-heading">
@@ -377,6 +367,18 @@ dialog::backdrop{backdrop-filter:blur(3px)}
   </div>
 </section>
 </div>
+<section class="sec manual-products-sec" id="new-arrivals" hidden>
+  <div class="wrap">
+    <div class="section-heading"><div><span class="eyebrow">JUST ARRIVED</span><h2>New Arrivals</h2><p class="sub">নতুন যুক্ত হওয়া নির্বাচিত ELSHA পণ্য।</p></div></div>
+    <div class="grid" id="newArrivalsGrid"></div>
+  </div>
+</section>
+<section class="sec manual-products-sec" id="upcoming-products" hidden>
+  <div class="wrap">
+    <div class="section-heading"><div><span class="eyebrow">COMING SOON</span><h2>Upcoming Products</h2><p class="sub">শীঘ্রই আসছে ELSHA-র নির্বাচিত ডিজাইন।</p></div></div>
+    <div class="grid" id="upcomingProductsGrid"></div>
+  </div>
+</section>
 <section class="sec" id="custom"><div class="wrap"><div class="custom"><div><h2>Custom Made, Just for You</h2><p style="margin-top:12px">ELSHA-র প্রতিটি পোশাক অর্ডার পাওয়ার পর আপনার জন্য আলাদাভাবে বানানো হয়। তাই রং, সাইজ ও ডিজাইন সবই আপনার পছন্দমতো।</p><p style="margin-top:20px"><a class="btn alt" href="#" data-contact>এখনই অর্ডার করুন</a></p></div><div class="steps"><div><b>পছন্দ বেছে নিন</b><span>কালেকশন থেকে ডিজাইন নির্বাচন করুন।</span></div><div><b>রং ও মাপ জানান</b><span>ফোনে আপনার পছন্দ ও সাইজ জানান।</span></div><div><b>আমরা হাতে বানাই</b><span>যত্ন নিয়ে তৈরি করে সারা বাংলাদেশে পাঠাই।</span></div></div></div></div></section>
 <section class="sec" id="story"><div class="wrap"><div class="story"><img src="assets/images/colorful-crochet-knit.jpg" alt="রঙিন হাতে বোনা ক্রোশে নিটওয়্যার"><div><h2>Every stitch, with care</h2><p>ELSHA বিশ্বাস করে, সুন্দর পোশাক শুধু ট্রেন্ড নয়—এটি যত্ন আর ভালোবাসার প্রকাশ। ছোটদের আরামদায়ক ক্রোশে পোশাক থেকে শুরু করে প্রতিটি হ্যান্ডমেড ডিজাইনে আমরা রাখি নিখুঁত বুনন।</p></div></div><div class="trust"><div><b>Nationwide delivery</b><span>বাংলাদেশের সর্বত্র ডেলিভারি</span></div><div><b>Made to order</b><span>আপনার পছন্দ অনুযায়ী কাস্টমাইজ</span></div><div><b>Made with care</b><span>যত্নে তৈরি, ভালোবাসায় বাছাই</span></div></div></div></section>
 </main>
@@ -423,10 +425,10 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 <label for="buyerAddress">সম্পূর্ণ ডেলিভারি ঠিকানা *</label><textarea id="buyerAddress" required autocomplete="street-address" placeholder="গ্রাম/এলাকা, থানা, জেলা"></textarea>
 <label>পেমেন্ট পদ্ধতি নির্বাচন করুন *</label>
 <div class="pay-methods">
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="bKash" required><span class="pay-logo pay-bkash">bKash</span><span>bKash</span></label>
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="Nagad"><span class="pay-logo pay-nagad">Nagad</span><span>Nagad</span></label>
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="Rocket"><span class="pay-logo pay-rocket">Rocket</span><span>Rocket</span></label>
-<label class="pay-choice"><input type="radio" name="paymentMethod" value="Cash on Delivery"><span class="pay-logo pay-cod">COD</span><span>ক্যাশ অন ডেলিভারি</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="bKash" required><span class="pay-logo pay-bkash" data-logo="bkash">bKash</span><span>bKash</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="Nagad"><span class="pay-logo pay-nagad" data-logo="nagad">Nagad</span><span>Nagad</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="Rocket"><span class="pay-logo pay-rocket" data-logo="rocket">Rocket</span><span>Rocket</span></label>
+<label class="pay-choice"><input type="radio" name="paymentMethod" value="Cash on Delivery"><span class="pay-logo pay-cod" data-logo="cod">COD</span><span>ক্যাশ অন ডেলিভারি</span></label>
 </div>
 <div id="walletFields" hidden><div class="pay-instruction" id="walletInstruction">মোবাইল ব্যাংকিং নম্বর ও পেমেন্ট নির্দেশনা WhatsApp-এ নিশ্চিত করা হবে।</div>
 <label for="senderPhone">যে নম্বর থেকে টাকা পাঠাবেন</label><input id="senderPhone" inputmode="tel" placeholder="আপনার বিকাশ/নগদ/রকেট নম্বর">
@@ -488,7 +490,8 @@ function accessoryType(category,name=''){const v=(String(category||'')+' '+Strin
 function normalizeProduct(r){return{id:r.id,n:r.name||'নাম নেই',i:r.image_url||'',t:r.subtitle||'',d:r.description||'',f:Array.isArray(r.features)?r.features:typeof r.features==='string'?r.features.split(/\r?\n/).filter(Boolean):[],price:r.price??'',stock:Number(r.stock_qty??0),category:r.category||'',section:groupOf(r.category,r.name),subCategory:groupOf(r.category,r.name)==='acc'?accessoryType(r.category,r.name):'',visible:r.is_visible!==false&&r.is_active!==false,isNewArrival:r.is_new_arrival===true,newArrivalOrder:Number(r.new_arrival_order??0),isUpcoming:r.is_upcoming===true,upcomingOrder:Number(r.upcoming_order??0)}}
 function makeImage(src,name){if(src){const img=document.createElement('img');img.src=src;img.alt=name;img.loading='lazy';img.onerror=()=>{const f=document.createElement('div');f.className='fallback';f.textContent='ELSHA';img.replaceWith(f)};return img}const f=document.createElement('div');f.className='fallback';f.textContent='ELSHA';return f}
 function renderManualProductCard(p){const b=document.createElement('button');b.className='card';b.type='button';b.append(makeImage(p.i,p.n));const body=document.createElement('div');body.className='b';const h=document.createElement('h3');h.textContent=p.n;body.append(h);if(p.t){const tag=document.createElement('div');tag.className='tag';tag.textContent=p.t;body.append(tag)}const price=formatBDT(p.price);if(price){const priceEl=document.createElement('div');priceEl.className='product-price';priceEl.textContent=price;body.append(priceEl)}const more=document.createElement('span');more.className='more';more.textContent='বিস্তারিত দেখুন';body.append(more);b.append(body);b.addEventListener('click',()=>show(p));return b}
-function renderManualSections(){const newItems=products.filter(p=>p.visible&&p.isNewArrival).sort((a,b)=>a.newArrivalOrder-b.newArrivalOrder);const upcomingItems=products.filter(p=>p.visible&&p.isUpcoming).sort((a,b)=>a.upcomingOrder-b.upcomingOrder);const newSection=document.getElementById('new-arrivals'),newGrid=document.getElementById('newArrivalsGrid'),upSection=document.getElementById('upcoming-products'),upGrid=document.getElementById('upcomingProductsGrid');newGrid.replaceChildren();upGrid.replaceChildren();newSection.hidden=!newItems.length;upSection.hidden=!upcomingItems.length;newItems.forEach(p=>newGrid.append(renderManualProductCard(p)));upcomingItems.forEach(p=>upGrid.append(renderManualProductCard(p)))}
+function renderManualSections(){const newItems=products.filter(p=>p.visible&&p.isNewArrival).sort((a,b)=>a.newArrivalOrder-b.newArrivalOrder);const upcomingItems=products.filter(p=>p.visible&&p.isUpcoming).sort((a,b)=>a.upcomingOrder-b.upcomingOrder);const newSection=document.getElementById('new-arrivals'),newGrid=document.getElementById('newArrivalsGrid'),upSection=document.getElementById('upcoming-products'),upGrid=document.getElementById('upcomingProductsGrid');newGrid.replaceChildren();upGrid.replaceChildren();newSection.hidden=false;upSection.hidden=false;newItems.forEach(p=>newGrid.append(renderManualProductCard(p)));upcomingItems.forEach(p=>upGrid.append(renderManualProductCard(p)));if(!newItems.length)newGrid.append(emptyNote('এই মুহূর্তে কোনো নতুন পণ্য নেই। শীঘ্রই নতুন ডিজাইন যুক্ত হবে।'));if(!upcomingItems.length)upGrid.append(emptyNote('নতুন ডিজাইন শীঘ্রই আসছে। আপডেটের জন্য আমাদের সঙ্গে থাকুন।'))}
+function emptyNote(t){const d=document.createElement('p');d.className='empty-note';d.textContent=t;return d}
 function renderProducts(){root.replaceChildren();const visible=products.filter(p=>p.visible&&productMatches(p));updateCollectionCount(visible.length);SECTIONS.forEach(section=>{if(activeCategory!=='all'&&activeCategory!==section.key)return;const items=sortedProducts(visible.filter(p=>p.section===section.key));if(!items.length)return;const sectionEl=document.createElement('section');sectionEl.className='category-section';const heading=document.createElement('div');heading.className='category-heading';const title=document.createElement('h3');title.textContent=section.title;const line=document.createElement('span');heading.append(title,line);sectionEl.append(heading);const groups=section.key==='acc'?[{title:'মাথার ক্লিপ',items:items.filter(p=>p.subCategory==='মাথার ক্লিপ')},{title:'বাচ্চাদের জুতা',items:items.filter(p=>p.subCategory==='বাচ্চাদের জুতা')},{title:'হ্যান্ডব্যাগ',items:items.filter(p=>p.subCategory==='হ্যান্ডব্যাগ')},{title:'অন্যান্য',items:items.filter(p=>p.subCategory==='অন্যান্য')}]:[{title:'',items}];groups.forEach(group=>{if(!group.items.length)return;const sub=document.createElement('div');sub.className=section.key==='acc'?'subcategory-section':'';if(group.title){const sh=document.createElement('h4');sh.className='subcategory-heading';sh.textContent=group.title;sub.append(sh)}const grid=document.createElement('div');grid.className='grid';group.items.forEach(p=>{const b=document.createElement('button');b.className='card';b.type='button';b.append(makeImage(p.i,p.n));const body=document.createElement('div');body.className='b';const h=document.createElement('h3');h.textContent=p.n;body.append(h);const tag=document.createElement('div');tag.className='tag';tag.textContent=p.t;body.append(tag);const price=formatBDT(p.price);if(price){const priceEl=document.createElement('div');priceEl.className='product-price';priceEl.textContent=price;body.append(priceEl)}const stock=document.createElement('div');stock.className='tag';stock.textContent=p.stock>0?'স্টকে আছে: '+new Intl.NumberFormat('bn-BD').format(p.stock):'অর্ডার অনুযায়ী তৈরি করা যাবে';body.append(stock);const more=document.createElement('span');more.className='more';more.textContent='বিস্তারিত দেখুন';body.append(more);b.append(body);b.addEventListener('click',()=>show(p));grid.append(b)});sub.append(grid);sectionEl.append(sub)});root.append(sectionEl)});if(!visible.length){const msg=document.createElement('p');msg.className='empty-category';msg.textContent=searchTerm?'আপনার খোঁজের সঙ্গে মেলে এমন কোনো পণ্য পাওয়া যায়নি।':'এই মুহূর্তে কোনো পণ্য দেখানোর জন্য নেই।';root.append(msg)}}
 let selectedProduct=null;
 let checkoutMode='single';
@@ -564,5 +567,7 @@ loadProducts();
   if(c){var b=document.querySelector('.category-pill[data-category="'+c.replace(/[^a-z]/g,'')+'"]');if(b)b.click()}
 })();
 </script>
+<script src="assets/js/elsha-pay.js"></script>
+<script src="assets/js/elsha-i18n.js"></script>
 </body>
 </html>
