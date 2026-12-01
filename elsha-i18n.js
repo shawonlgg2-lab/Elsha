@@ -68,6 +68,9 @@
     'আপনার পছন্দ অনুযায়ী রং ও মাপ বেছে নিন।': 'Choose the colour and size you like.', 'প্রতিটি পণ্যে যত্নশীল বুনন ও ফিনিশিং।': 'Careful stitching and finishing on every product.', 'বাংলাদেশজুড়ে ডেলিভারির ব্যবস্থা।': 'Delivery arranged all over Bangladesh.',
     'ELSHA-এর গল্প, হাতে তৈরি ক্রোশে পোশাক ও অ্যাক্সেসরিজ।': 'The ELSHA story — handmade crochet clothing and accessories.',
     /* ---------- custom order page ---------- */
+    "প্রতিটি সেলাইয়ে ভালোবাসা": "Love in every stitch",
+    "হাতে বোনা প্রতিটি পোশাক — আমাদের যত্ন আর ভালোবাসার গল্প।": "Every hand-crocheted piece — a story of our care and love.",
+    "ELSHA হাতে তৈরি ক্রোশে পোশাকের ভিডিও": "Video of ELSHA handmade crochet clothing",
     "আপনার পছন্দ, আমাদের হাতে তৈরি ভালোবাসা!": "Your choice, our handmade love!",
     "আপনার স্বপ্নের ডিজাইনটি আমাদের জানান। পছন্দের যেকোনো রং, সাইজ, ডিজাইন কিংবা স্টাইল অনুযায়ী আমরা তৈরি করে দেব আপনার মনের মতো হ্যান্ডমেড পোশাক। আপনার কাছে যদি কোনো ডিজাইনের ছবি থাকে, সেটি আমাদের পাঠিয়ে দিন — আমরা সেই ছবির অনুপ্রেরণায় যতটা সম্ভব একই রকম করে তৈরি করার চেষ্টা করব। এমনকি আপনার পছন্দের ড্রেসেও আনতে পারবেন নিজের মতো পরিবর্তন ও কাস্টমাইজেশন।": "Tell us about your dream design. In any colour, size, design or style you like, we will make handmade clothing just the way you imagine it. If you have a photo of a design, send it to us — we will do our best to make it as close as possible, inspired by that photo. You can even bring your own changes and customisation to the dress you love.",
     "আপনার কল্পনা, আমাদের বুনন — প্রতিটি কাজ তৈরি হবে যত্ন আর ভালোবাসায়।": "Your imagination, our stitches — every piece made with care and love.",
