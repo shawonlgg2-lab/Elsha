@@ -124,6 +124,7 @@ body{background:var(--bg);color:var(--ink)}
 .subcategory-section{border-left:2px solid #D8BD83}
 .custom{background:#203D32;border-radius:14px;box-shadow:0 18px 42px rgba(32,61,50,.12)}
 .custom h2{color:#F8F4E9}
+.custom-feats{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}.custom-feats li{display:flex;gap:6px;align-items:center;background:rgba(248,244,233,.12);color:#F8F4E9;border:1px solid rgba(248,244,233,.25);border-radius:999px;padding:6px 13px;font-size:14px}[data-en][hidden],[data-bn][hidden]{display:none!important}
 .story img{border-radius:12px;box-shadow:0 14px 35px rgba(32,61,50,.08)}
 .trust div{border-radius:10px;border-color:#E8E4DA;box-shadow:0 4px 15px rgba(32,61,50,.035)}
 .site-footer{background:#183329}
@@ -321,7 +322,7 @@ dialog::backdrop{backdrop-filter:blur(3px)}
   <div class="wrap nav">
     <a class="logo" href="index.html" aria-label="ELSHA Home"><img class="brand-mark" src="assets/images/elsha-mark.png" alt="ELSHA crochet logo"><span>ELSHA</span></a>
     <nav aria-label="প্রধান নেভিগেশন">
-      <a href="index.html">হোম</a><a href="shop.html">শপ কালেকশন</a><a href="contact.html#custom">কাস্টম অর্ডার</a><a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a>
+      <a href="index.html">হোম</a><a href="shop.html">শপ কালেকশন</a><a href="index.html#custom">কাস্টম অর্ডার</a><a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a>
     </nav>
     <div class="header-actions">
       <button class="header-icon-btn" type="button" id="openWishlist" aria-label="পছন্দের তালিকা খুলুন">♡ পছন্দ <span class="count" id="wishlistCount">০</span></button>
@@ -333,7 +334,7 @@ dialog::backdrop{backdrop-filter:blur(3px)}
   <div class="mobile-nav wrap">
     <a href="index.html">⌂ হোম</a>
     <a href="shop.html">কালেকশন</a>
-    <a href="contact.html#custom">কাস্টম অর্ডার</a>
+    <a href="index.html#custom">কাস্টম অর্ডার</a>
     <a href="training.html" data-pop>প্রশিক্ষণ</a><a href="about.html">আমাদের গল্প</a>
     <a href="contact.html">যোগাযোগ</a>
     <a href="faq.html">FAQ</a>
@@ -347,7 +348,7 @@ dialog::backdrop{backdrop-filter:blur(3px)}
 <a class="pop-card" data-pop href="shop.html?cat=dress" style="background-image:url(assets/images/floral-cardigan.jpg)"><b>মেয়েদের ড্রেস</b><small>মেয়েদের ড্রেস ও কাস্টমাইজ কার্ডিগান</small></a>
 <a class="pop-card" data-pop href="shop.html?cat=acc" style="background-image:url(assets/images/granny-square-set.jpg)"><b>অ্যাক্সেসরিজ</b><small>হ্যান্ডমেড ব্যাগ, মাফলার, ক্লিপ, ঘর সাজানো</small></a>
 <a class="pop-card wide training" data-pop href="training.html"><span class="pop-badge">নতুন</span><b>🎓 প্রশিক্ষণ</b><small>অনলাইন লাইভ ক্রোশে ক্লাস শিখুন, ফ্রি ও পেইড কোর্স — তারপর আমাদের সাথে কাজ করে আয় করুন।</small></a>
-<a class="pop-card wide custom" data-pop href="contact.html#custom"><b>✂️ কাস্টম অর্ডার</b><small>আপনার পছন্দের রং, ডিজাইন ও মাপে বানিয়ে দিই।</small></a>
+<a class="pop-card wide custom" data-pop href="index.html#custom"><b>✂️ কাস্টম অর্ডার</b><small>আপনার পছন্দের রং, ডিজাইন ও মাপে বানিয়ে দিই।</small></a>
 </div></div></section>
 <div hidden aria-hidden="true" id="legacyHomeCollection">
 <section class="sec collection-sec" id="collection">
@@ -382,7 +383,7 @@ dialog::backdrop{backdrop-filter:blur(3px)}
     <div class="grid" id="upcomingProductsGrid"></div>
   </div>
 </section>
-<section class="sec" id="custom"><div class="wrap"><div class="custom"><div><h2>Custom Made, Just for You</h2><p style="margin-top:12px">ELSHA-র প্রতিটি পোশাক অর্ডার পাওয়ার পর আপনার জন্য আলাদাভাবে বানানো হয়। তাই রং, সাইজ ও ডিজাইন সবই আপনার পছন্দমতো।</p><p style="margin-top:20px"><a class="btn alt" href="#" data-contact>এখনই অর্ডার করুন</a></p></div><div class="steps"><div><b>পছন্দ বেছে নিন</b><span>কালেকশন থেকে ডিজাইন নির্বাচন করুন।</span></div><div><b>রং ও মাপ জানান</b><span>ফোনে আপনার পছন্দ ও সাইজ জানান।</span></div><div><b>আমরা হাতে বানাই</b><span>যত্ন নিয়ে তৈরি করে সারা বাংলাদেশে পাঠাই।</span></div></div></div></div></section>
+<section class="sec" id="custom"><div class="wrap"><div class="custom"><div><h2><span data-bn>আপনার পছন্দে, শুধু আপনার জন্য</span><span data-en hidden>Custom Made, Just for You</span></h2><p style="margin-top:12px"><span data-bn>যেকোনো ডিজাইন, যেকোনো সাইজ, যেকোনো রং — আপনার পছন্দমতো সবকিছু আমাদের কাছ থেকে বানিয়ে নিতে পারবেন। পছন্দের কোনো ডিজাইনের ছবি পাঠালে আমরা ঠিক ছবির মতো করেই হাতে বানিয়ে দেব। আপনার ড্রেসেও নিজের মতো কাস্টমাইজেশন করে দিতে পারি — নকশা, রং, মাপ বা ছোট ছোট ডিটেইল, যা চান।</span><span data-en hidden>Any design, any size, any color — get anything made just the way you like it. Send us a photo of a design you love and we will handcraft it to look just like the picture. We can also customize your dress the way you want — the pattern, color, size or the little details.</span></p><ul class="custom-feats"><li><span aria-hidden="true">🎨</span><span data-bn>যেকোনো ডিজাইন</span><span data-en hidden>Any design</span></li><li><span aria-hidden="true">📏</span><span data-bn>যেকোনো সাইজ</span><span data-en hidden>Any size</span></li><li><span aria-hidden="true">🌈</span><span data-bn>যেকোনো রং</span><span data-en hidden>Any color</span></li><li><span aria-hidden="true">📸</span><span data-bn>ছবি দেখে হুবহু তৈরি</span><span data-en hidden>Made exactly from your photo</span></li><li><span aria-hidden="true">👗</span><span data-bn>ড্রেসে কাস্টমাইজেশন</span><span data-en hidden>Dress customization</span></li></ul><p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn alt" href="https://wa.me/8801621125589?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20ELSHA%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%AE%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%A1%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%9B%E0%A6%AC%E0%A6%BF%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A6%BF%E0%A5%A4" data-wa-bn="https://wa.me/8801621125589?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20ELSHA%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%95%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%AE%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%A1%E0%A6%BF%E0%A6%9C%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%9B%E0%A6%AC%E0%A6%BF%20%E0%A6%AA%E0%A6%BE%E0%A6%A0%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A6%BF%E0%A5%A4" data-wa-en="https://wa.me/8801621125589?text=Hello%20ELSHA%2C%20I%20would%20like%20to%20place%20a%20custom%20order.%20I%20am%20sending%20a%20photo%20of%20the%20design." target="_blank" rel="noopener"><span data-bn>📸 ছবি পাঠিয়ে অর্ডার করুন</span><span data-en hidden>📸 Send a photo &amp; order</span></a></p></div><div class="steps"><div><b><span data-bn>ডিজাইন বেছে নিন বা ছবি পাঠান</span><span data-en hidden>Pick a design or send a photo</span></b><span><span data-bn>কালেকশন থেকে বেছে নিন, অথবা নিজের পছন্দের ডিজাইনের ছবি WhatsApp-এ পাঠান।</span><span data-en hidden>Choose from our collection, or send us a photo of the design you want on WhatsApp.</span></span></div><div><b><span data-bn>রং, সাইজ ও পরিবর্তন জানান</span><span data-en hidden>Tell us color, size &amp; changes</span></b><span><span data-bn>কোন রং, কোন মাপ এবং ড্রেসে কী কী পরিবর্তন চান — সব জানিয়ে দিন।</span><span data-en hidden>Let us know the color, the size and any changes you want in the dress.</span></span></div><div><b><span data-bn>আমরা হাতে বানাই</span><span data-en hidden>We handcraft it</span></b><span><span data-bn>ছবির মতো করে যত্নে হাতে তৈরি করে সারা বাংলাদেশে পাঠাই।</span><span data-en hidden>We make it carefully by hand, just like the photo, and deliver all over Bangladesh.</span></span></div></div></div></div></section>
 <section class="sec" id="story"><div class="wrap"><div class="story"><img src="assets/images/colorful-crochet-knit.jpg" alt="রঙিন হাতে বোনা ক্রোশে নিটওয়্যার"><div><h2>Every stitch, with care</h2><p>ELSHA বিশ্বাস করে, সুন্দর পোশাক শুধু ট্রেন্ড নয়—এটি যত্ন আর ভালোবাসার প্রকাশ। ছোটদের আরামদায়ক ক্রোশে পোশাক থেকে শুরু করে প্রতিটি হ্যান্ডমেড ডিজাইনে আমরা রাখি নিখুঁত বুনন।</p></div></div><div class="trust"><div><b>Nationwide delivery</b><span>বাংলাদেশের সর্বত্র ডেলিভারি</span></div><div><b>Made to order</b><span>আপনার পছন্দ অনুযায়ী কাস্টমাইজ</span></div><div><b>Made with care</b><span>যত্নে তৈরি, ভালোবাসায় বাছাই</span></div></div></div></section>
 </main>
 <footer class="site-footer">
@@ -573,5 +574,16 @@ loadProducts();
 </script>
 <script src="elsha-pay.js"></script>
 <script src="elsha-i18n.js"></script>
+<script>
+(function(){
+  function isEn(){var l=(document.documentElement.lang||'').toLowerCase();if(l.indexOf('en')===0)return true;if(l.indexOf('bn')===0)return false;
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang/i.test(k)){var v=(localStorage.getItem(k)||'').toLowerCase();if(v.indexOf('en')>-1)return true;if(v.indexOf('bn')>-1)return false}}}catch(e){}return false}
+  function apply(){var en=isEn();var r=document.getElementById('custom');if(!r)return;
+    r.querySelectorAll('[data-en]').forEach(function(n){n.hidden=!en});r.querySelectorAll('[data-bn]').forEach(function(n){n.hidden=en});
+    r.querySelectorAll('[data-wa-en]').forEach(function(a){a.href=en?a.getAttribute('data-wa-en'):a.getAttribute('data-wa-bn')})}
+  apply();new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.addEventListener('click',function(){setTimeout(apply,60);setTimeout(apply,400)});window.addEventListener('storage',apply);
+})();
+</script>
 </body>
 </html>
